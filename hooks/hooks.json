@@ -1,0 +1,16 @@
+{
+  "description": "Blocks destructive in-place ffmpeg commands (writing output over a source input) before they run.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-ffmpeg.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}
